@@ -1,0 +1,30 @@
+# Python cache and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Original and prepared image datasets (large; source/redistribution rights vary)
+/data/raw/
+/data/clean/
+/data/split/
+
+# Keep only the trained checkpoint required by the web app
+/models/*.pth
+!/models/resnet18_best.pth
+
+# Dataset-derived previews and manifests
+/reports/contact_*.jpg
+/reports/errors_*.jpg
+/reports/dataset_examples*.png
+/reports/dataset_audit.csv
+/reports/split_manifest.csv
+
+# The course report contains the author's full name and group
+/Отчет по курсовой.docx
+*.pdf

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17292a">
+  <title>Номинал — распознавание денег по фото</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Номинал, главная">
+      <span class="brand-mark" aria-hidden="true">₽</span>
+      <span>номинал</span>
+    </a>
+    <span class="local-note"><span class="status-dot"></span>Работает на этом компьютере</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Монеты и банкноты России</p>
+        <h1>Узнайте номинал<br><span>по фотографии</span></h1>
+        <p class="intro">Загрузите снимок — модель сравнит его с известными номиналами.</p>
+      </div>
+      <div class="coin-art" aria-hidden="true">
+        <svg viewBox="0 0 360 360" role="presentation">
+          <defs>
+            <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f3d89a"/>
+              <stop offset=".48" stop-color="#bd8d49"/>
+              <stop offset="1" stop-color="#815b2d"/>
+            </linearGradient>
+            <radialGradient id="shine" cx=".3" cy=".2" r=".9">
+              <stop offset="0" stop-color="#fff5d5" stop-opacity=".8"/>
+              <stop offset="1" stop-color="#fff5d5" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="180" cy="180" r="163" fill="#101e20" opacity=".28"/>
+          <circle cx="174" cy="170" r="150" fill="url(#metal)"/>
+          <circle cx="174" cy="170" r="133" fill="none" stroke="#f7e3b2" stroke-opacity=".65" stroke-width="2"/>
+          <circle cx="174" cy="170" r="121" fill="none" stroke="#6c4a26" stroke-opacity=".55" stroke-width="1"/>
+          <circle cx="174" cy="170" r="150" fill="url(#shine)"/>
+          <path d="M94 111c24-24 47-34 80-36m84 208c-22 19-52 30-82 31" fill="none" stroke="#fff0c8" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+          <path d="M95 211c20-17 33-34 42-58m103 8c-18 25-35 42-59 52m-45 38c27-14 49-20 78-18" fill="none" stroke="#755127" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/>
+          <text x="174" y="196" text-anchor="middle" fill="#563d22" font-family="Georgia,serif" font-size="105" font-weight="700">₽</text>
+          <text x="174" y="232" text-anchor="middle" fill="#6c4b26" font-family="Arial,sans-serif" font-size="13" letter-spacing="5">РОССИЯ</text>
+        </svg>
+      </div>
+      <div class="hero-rule" aria-hidden="true"></div>
+    </section>
+
+    <section class="workspace" aria-label="Распознавание номинала">
+      <div class="photo-panel panel">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">Фотография</p>
+            <h2>Добавьте снимок</h2>
+          </div>
+          <span class="step-mark">01</span>
+        </div>
+
+        <label id="dropzone" class="dropzone" for="photo-input" tabindex="0">
+          <input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp,image/bmp" hidden>
+          <img id="preview" alt="Предварительный просмотр" hidden>
+          <span id="drop-prompt" class="drop-prompt">
+            <span class="upload-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 15v4h14v-4"/></svg>
+            </span>
+            <strong>Перетащите фото сюда</strong>
+            <span>или нажмите, чтобы выбрать файл</span>
+            <small>JPG, PNG или WebP · до 16 МБ</small>
+          </span>
+        </label>
+
+        <div class="photo-actions">
+          <button id="choose-button" class="button button-dark" type="button">Выбрать фото</button>
+          <button id="clear-button" class="button button-quiet" type="button" hidden>Убрать</button>
+        </div>
+        <p id="upload-status" class="upload-status" aria-live="polite">Фотография обрабатывается на этом компьютере.</p>
+      </div>
+
+      <div class="result-panel panel" aria-live="polite">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">Результат</p>
+            <h2>Предполагаемый номинал</h2>
+          </div>
+          <span class="step-mark">02</span>
+        </div>
+        <div id="result-content" class="result-content">
+          <div class="empty-result">
+            <span class="empty-emblem" aria-hidden="true">₽</span>
+            <p>Загрузите фотографию,<br>чтобы увидеть результат.</p>
+          </div>
+        </div>
+        <p class="model-note">Распознавание может ошибаться, особенно если монета снята издалека или в сильном блике.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><span>Номинал</span><span>Определение по изображению</span></footer>
+</body>
+</html>
